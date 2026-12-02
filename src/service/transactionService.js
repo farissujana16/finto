@@ -5,12 +5,13 @@ const sequelize = require("../config/database");
 const { where } = require("sequelize");
 async function getAll(userId, filters) {
   const where = { userId };
+  const pagination = {};
 
   if (filters.category) {
     where.categoryId = filters.category;
   }
 
-  if (filters.type) {
+  if (filters.type && filters.type !== "all") {
     where.type = filters.type;
   }
 
@@ -38,6 +39,10 @@ async function getAll(userId, filters) {
   return await Transaction.findAll({
     where,
     ...pagination,
+    order: [
+      ["updated_at", "DESC"],
+      ["id", "DESC"],
+    ],
     include: [
       {
         model: Categories,
