@@ -128,7 +128,7 @@ async function getAll(userId) {
     // --- 3. RETURN DATA SESUAI DESAIN JSON ---
     return {
       user: {
-        full_name: user.full_name,
+        full_name: user.name,
         greeting: greeting,
       },
       balanceSummary: {
