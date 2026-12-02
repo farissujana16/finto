@@ -16,7 +16,7 @@ async function getAll(userId) {
       // Ambil profil user
       User.findOne({
         where: { id: userId },
-        attributes: ["name"],
+        attributes: ["name", "email"],
       }),
 
       // Ambil daftar akun & saldo berjalan
@@ -129,6 +129,7 @@ async function getAll(userId) {
     return {
       user: {
         full_name: user.name,
+        email: user.email,
         greeting: greeting,
       },
       balanceSummary: {
