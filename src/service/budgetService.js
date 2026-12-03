@@ -1,6 +1,6 @@
 const Budget = require("../models/budgetModels");
-async function getAll(userId) {
-  return await Budget.findAll({ where: { userId } });
+async function getAll(userId, periodMonth, periodYear) {
+  return await Budget.findAll({ where: { userId, periodMonth, periodYear } });
 }
 async function create(p) {
   const body = p.body;

@@ -1,7 +1,12 @@
 const budgetService = require("../service/budgetService");
 async function getAll(req, res) {
   try {
-    const data = await budgetService.getAll(req.user.id);
+    const params = req.query;
+    const data = await budgetService.getAll(
+      req.user.id,
+      params.periodMonth,
+      params.periodYear,
+    );
     res.json({ message: "Success", data });
   } catch (e) {
     res.status(500).json({ message: e.message });
