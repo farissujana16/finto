@@ -58,7 +58,7 @@ async function create(p) {
   try {
     const body = p.body;
     body.userId = p.user.id;
-    const newTransaction = await Transaction.create(p, { transaction: t });
+    const newTransaction = await Transaction.create(body, { transaction: t });
 
     if (p.type === "transfer") {
       if (!p.to_account_id) {
