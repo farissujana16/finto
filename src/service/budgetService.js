@@ -3,7 +3,9 @@ async function getAll(userId) {
   return await Budget.findAll({ where: { userId } });
 }
 async function create(p) {
-  return await Budget.create(p);
+  const body = p.body;
+  body.userId = p.user.id;
+  return await Budget.create(body);
 }
 async function update(id, p) {
   return await Budget.update(p, { where: { id } });

@@ -1,8 +1,6 @@
 const Joi = require("joi");
 
 const createBudgetSchema = Joi.object({
-  userId: Joi.number().integer().required(),
-
   categoryId: Joi.number().integer().required(),
 
   limitAmount: Joi.number().precision(2).min(0).required(),
@@ -13,8 +11,6 @@ const createBudgetSchema = Joi.object({
 });
 
 const updateBudgetSchema = Joi.object({
-  userId: Joi.number().integer(),
-
   categoryId: Joi.number().integer(),
 
   limitAmount: Joi.number().precision(2).min(0),
