@@ -60,49 +60,49 @@ async function create(p) {
     body.userId = p.user.id;
     const newTransaction = await Transaction.create(body, { transaction: t });
 
-    if (p.type === "transfer") {
-      if (!p.to_account_id) {
+    if (body.type === "transfer") {
+      if (!body.to_account_id) {
         throw new Error(
           "Akun tujuan (to_account_id) wajib diisi untuk tipe transfer.",
         );
       }
-      if (parseInt(p.accountId) === parseInt(toAccountId)) {
+      if (parseInt(body.accountId) === parseInt(toAccountId)) {
         throw new Error("Akun asal dan akun tujuan tidak boleh sama.");
       }
 
       // Proteksi Saldo: Cek apakah saldo akun asal mencukupi
-      const sourceAccount = await Account.findByPk(p.account_id, {
+      const sourceAccount = await Account.findByPk(body.account_id, {
         transaction: t,
       });
       if (
         !sourceAccount ||
-        parseFloat(sourceAccount.balance) < parseFloat(p.amount)
+        parseFloat(sourceAccount.balance) < parseFloat(body.amount)
       ) {
         throw new Error("Saldo tidak mencukupi untuk melakukan transfer.");
       }
 
       await Account.decrement("balance", {
-        by: p.amount,
-        where: { id: p.accountId },
+        by: body.amount,
+        where: { id: body.accountId },
         transaction: t,
       });
 
       // B. Tambah saldo ke akun tujuan (to_account_id)
       await Account.increment("balance", {
-        by: p.amount,
-        where: { id: p.toAccountId },
+        by: body.amount,
+        where: { id: body.toAccountId },
         transaction: t,
       });
-    } else if (p.type === "expense") {
+    } else if (body.type === "expense") {
       await Account.decrement("balance", {
-        by: p.amount,
-        where: { id: p.accountId },
+        by: body.amount,
+        where: { id: body.accountId },
         transaction: t,
       });
-    } else if (p.type === "income") {
+    } else if (body.type === "income") {
       await Account.increment("balance", {
-        by: p.amount,
-        where: { id: p.accountId },
+        by: body.amount,
+        where: { id: body.accountId },
         transaction: t,
       });
     } else {
