@@ -1,7 +1,7 @@
 const Joi = require("joi");
 
 const createAccountSchema = Joi.object({
-  userId: Joi.number().integer().required(),
+  // userId: Joi.number().integer().required(),
   name: Joi.string().max(50).required(),
   type: Joi.string()
     .valid("cash", "bank", "ewallet", "investment")
@@ -12,7 +12,7 @@ const createAccountSchema = Joi.object({
 });
 
 const updateAccountSchema = Joi.object({
-  userId: Joi.number().integer(),
+  // userId: Joi.number().integer(),
   name: Joi.string().max(50),
   type: Joi.string().valid("cash", "bank", "ewallet", "investment"),
   balance: Joi.number().precision(2).min(0),

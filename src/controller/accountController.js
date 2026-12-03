@@ -9,7 +9,7 @@ async function getAll(req, res) {
 }
 async function create(req, res) {
   try {
-    const data = await accountService.create(req.body);
+    const data = await accountService.create(req);
     res.status(201).json({ message: "Success", data });
   } catch (e) {
     res.status(500).json({ message: e.message });

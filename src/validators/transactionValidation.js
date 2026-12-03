@@ -1,7 +1,7 @@
 const Joi = require("joi");
 
 const createTransactionSchema = Joi.object({
-  userId: Joi.number().integer().required(),
+  // userId: Joi.number().integer().required(),
 
   accountId: Joi.number().integer().required(),
 
@@ -19,7 +19,7 @@ const createTransactionSchema = Joi.object({
 });
 
 const updateTransactionSchema = Joi.object({
-  userId: Joi.number().integer(),
+  // userId: Joi.number().integer(),
 
   accountId: Joi.number().integer(),
 

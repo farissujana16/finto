@@ -56,6 +56,8 @@ async function getAll(userId, filters) {
 async function create(p) {
   const t = await sequelize.transaction();
   try {
+    const body = p.body;
+    body.userId = p.user.id;
     const newTransaction = await Transaction.create(p, { transaction: t });
 
     if (p.type === "transfer") {
