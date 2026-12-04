@@ -123,7 +123,7 @@ async function getAll(userId) {
         category_name: t.category?.name || "Lain-lain",
         amount: parseFloat(t.amount),
         type: t.type,
-        transactionDate: new Date(t.transaction_date).toLocaleDateString("id-ID", {
+        transactionDate: new Date(t.transactionDate).toLocaleDateString("id-ID", {
           timeZone: "Asia/Jakarta",
           day: "2-digit",
           month: "short",
