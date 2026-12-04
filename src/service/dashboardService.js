@@ -133,7 +133,7 @@ async function getAll(userId) {
         categoryIcon: t.category?.icon || "help_outline",
         categoryColor: t.category?.color || "#95A5A6",
       };
-
+    });
     // --- 3. RETURN DATA SESUAI DESAIN JSON ---
     return {
       user: {
