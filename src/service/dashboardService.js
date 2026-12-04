@@ -66,11 +66,19 @@ async function getAll(userId) {
     );
 
     // B. Tentukan Sapaan Dinamis (Greeting) berdasarkan waktu server
-    const hour = today.getHours();
+    // --- PENGGANTI ---
+    const jakartaHour = Number(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        hour12: false,
+      }).format(today)
+    );
+    
     let greeting = "Selamat Malam";
-    if (hour >= 5 && hour < 11) greeting = "Selamat Pagi";
-    else if (hour >= 11 && hour < 15) greeting = "Selamat Siang";
-    else if (hour >= 15 && hour < 18) greeting = "Selamat Sore";
+    if (jakartaHour >= 5 && jakartaHour < 11) greeting = "Selamat Pagi";
+    else if (jakartaHour >= 11 && jakartaHour < 15) greeting = "Selamat Siang";
+    else if (jakartaHour >= 15 && jakartaHour < 18) greeting = "Selamat Sore";
 
     // C. Hitung Realisasi Budget (Jumlahkan transaksi tipe 'expense' bulan ini)
     const startOfMonth = new Date(currentYear, currentMonth - 1, 1);
