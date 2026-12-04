@@ -123,15 +123,16 @@ async function getAll(userId) {
         category_name: t.category?.name || "Lain-lain",
         amount: parseFloat(t.amount),
         type: t.type,
-        time: new Date(t.transactionDate).toLocaleTimeString("id-ID", {
-          hour: "2-digit",
-          minute: "2-digit",
+        transactionDate: new Date(t.transaction_date).toLocaleDateString("id-ID", {
+          timeZone: "Asia/Jakarta",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
         }),
         dateLabel: dateLabel,
         categoryIcon: t.category?.icon || "help_outline",
         categoryColor: t.category?.color || "#95A5A6",
       };
-    });
 
     // --- 3. RETURN DATA SESUAI DESAIN JSON ---
     return {
